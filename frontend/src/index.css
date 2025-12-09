@@ -1,0 +1,22 @@
+@import 'mapbox-gl/dist/mapbox-gl.css';
+@import '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { 
+  margin: 0; 
+  padding: 0; 
+  background: #0f172a; 
+  color: white; 
+  overflow: hidden; 
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+
+.glass-panel {
+  @apply bg-slate-900/90 backdrop-blur-md border border-slate-700/50 shadow-2xl;
+}
