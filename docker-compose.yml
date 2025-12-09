@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # 1. База данных (PostgreSQL + PostGIS)
+  db:
+    image: postgis/postgis:13-3.1
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=agro_user
+      - POSTGRES_PASSWORD=agro_password
+      - POSTGRES_DB=agro_db
+    ports:
+      - "5432:5432"
+
+  # 2. Бэкенд (FastAPI)
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend:/app  # Чтобы код обновлялся без перезагрузки контейнера
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://agro_user:agro_password@db:5432/agro_db
+      - AGRO_API_KEY=
+volumes:
+  postgres_data:
